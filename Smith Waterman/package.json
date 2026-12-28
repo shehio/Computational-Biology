@@ -1,0 +1,12 @@
+{
+  "name": "smith-waterman",
+  "private": true,
+  "dependencies": {
+    "lodash": "^4.17.21",
+    "plotly": "^1.0.6"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
