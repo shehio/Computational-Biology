@@ -124,7 +124,8 @@ class SmithWaterman
             // console.log(`Row: ${row}, Column: ${column}`);
 
             var score = 0;
-            if (H[row][column] == H[row - 1][column - 1] + this.matchScore)
+            var isMatch = this.seq1[row - 1] == this.seq2[column - 1];
+            if (isMatch && H[row][column] == H[row - 1][column - 1] + this.matchScore)
             {
                 var clonedStacks = lo.cloneDeep(stacks);
                 clonedStacks.value1.push(this.seq1[row - 1]);
@@ -145,7 +146,7 @@ class SmithWaterman
                 clonedStacks.value2.push(this.seq2[column - 1]);
                 result = result.concat(this.TraceSequence(H, new Pair(row, column - 1), clonedStacks));
             }
-            if (H[row][column] == H[row - 1][column - 1] + this.mismatchScore)
+            if (!isMatch && H[row][column] == H[row - 1][column - 1] + this.mismatchScore)
             {
                 var clonedStacks = lo.cloneDeep(stacks);
 
@@ -174,12 +175,12 @@ class ArrayHelpers
      * Creates a 2D array of numbers. All entries are
      * initialized to zero.
      */
-    public static CreateMatrix(rows: Number, columns: Number) : number[][]
+    public static CreateMatrix(rows: number, columns: number) : number[][]
     {
         var array = new Array<any>(rows);
         for(var i: number = 0; i < rows; i++)
         {
-            array[i] = new Array<Number>(columns).fill(0);
+            array[i] = new Array<number>(columns).fill(0);
         }
 
         return array;
@@ -302,6 +303,11 @@ function main(): number
     RunSmithWaterman("AATCGCGTGTAA", "GAAGTCTAA", 2, -2, -3, 8, 6, 3);
 
     RunSmithWaterman("GAAGTCTAA", "AATCGCGTGTAA", 2, -2, -3, 8, 3, 6);
+
+    // One gap cell here also equals its diagonal cell plus the match score, but its letters differ.
+    assert.deepEqual(
+        new SmithWaterman("CCAAGTC", "AAGCTCA", 2, -2, -3).Run(),
+        [new Pair("AAGhTC", "AAGCTC")]);
 
     var lambdaPhage = fs.readFileSync('lambda_virus.fa', 'utf8');
 

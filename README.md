@@ -51,11 +51,12 @@ octave runGillespie.m
 
 ### TypeScript (Smith Waterman)
 
-The `Smith Waterman/` programs run under Node.js via `ts-node`, and depend on
-`lodash` and `plotly`:
+The `Smith Waterman/` programs run under Node.js via `ts-node`. Run them from that
+directory; `package.json` lists what they need:
 
 ```bash
-npm install lodash plotly
+cd "Smith Waterman"
+npm install
 npx ts-node "smith–waterman.ts"
 ```
 
@@ -63,10 +64,10 @@ npx ts-node "smith–waterman.ts"
 credentials from the `PLOTLY_USERNAME` and `PLOTLY_API_KEY` environment variables.
 These are supplied from 1Password so no secret is ever written to disk —
 `Smith Waterman/plotly.env` holds only `op://` references, and `op run` injects the
-resolved values into the process environment:
+resolved values into the process environment. Run this from `Smith Waterman/` too:
 
 ```bash
-op run --env-file="Smith Waterman/plotly.env" -- npx ts-node genome-read-file-analysis.ts
+op run --env-file=plotly.env -- npx ts-node genome-read-file-analysis.ts
 ```
 
 The referenced 1Password item is `Private/plotly` (fields `username`, `api_key`).
