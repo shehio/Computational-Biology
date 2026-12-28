@@ -33,7 +33,7 @@ function main(): number
         maxLength = Math.max(maxLength, lineLength);
         averageLength += lineLength / reads;
 
-        for (var j: number = 1; j < read.length - 20; j++)
+        for (var j: number = 0; j <= read.length - 20; j++)
         {
             var sequence = read.substring(j, j + 20);
 
